@@ -3,300 +3,467 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
-<title>تطبيقات وصفحات الشركة - سكني</title>
+<title>عرض سعر — فندق الهيبة السامية | شركة سكني للمقاولات</title>
 
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 350 400'%3E%3Crect width='350' height='400' fill='%230a0e1a' rx='30'/%3E%3Cpath d='M70 260 L118 230 L118 340 L70 340 Z' fill='%23ffffff'/%3E%3Cpath d='M132 90 L170 66 L208 90 L208 130 L182 114 L182 340 L154 340 L154 204 L132 218 Z' fill='%23ffffff'/%3E%3Cpath d='M214 160 L262 190 L262 246 L236 228 L236 340 L214 340 Z' fill='%23ffffff'/%3E%3Cpath d='M274 248 L292 266 L292 340 L274 340 Z' fill='%23ffffff'/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 350 400'%3E%3Crect width='350' height='400' fill='%23070a12' rx='30'/%3E%3Cpath d='M70 260 L118 230 L118 340 L70 340 Z' fill='%23ffffff'/%3E%3Cpath d='M132 90 L170 66 L208 90 L208 130 L182 114 L182 340 L154 340 L154 204 L132 218 Z' fill='%23ffffff'/%3E%3Cpath d='M214 160 L262 190 L262 246 L236 228 L236 340 L214 340 Z' fill='%23ffffff'/%3E%3Cpath d='M274 248 L292 266 L292 340 L274 340 Z' fill='%23ffffff'/%3E%3C/svg%3E">
 
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
 
 <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    body {
-        font-family: 'IBM Plex Sans Arabic', sans-serif;
-        font-weight: 500;
-        background: #0a0e1a;
-        direction: rtl;
-        color: #e2e8f0;
-        line-height: 1.4;
-        min-height: 100vh;
+    :root {
+        --bg-1: #010205;
+        --bg-2: #04060c;
+        --glass: rgba(255, 255, 255, 0.045);
+        --glass-border: rgba(255, 255, 255, 0.11);
+        --text: #f2f6fd;
+        --text-dim: #bcc8da;
+        --text-faint: #8593aa;
+        --accent-1: #7dd3fc;
+        --accent-2: #c4b5fd;
+        --accent-3: #6ee7b7;
+        --gold: #f5d78e;
+        --gold-dim: rgba(245, 215, 142, 0.35);
     }
 
-    /* ===== الهيدر ===== */
+    * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body { height: 100%; }
+
+    body {
+        font-family: 'IBM Plex Sans Arabic', sans-serif;
+        font-weight: 400;
+        background: var(--bg-1);
+        direction: rtl;
+        color: var(--text);
+        line-height: 1.65;
+        min-height: 100vh;
+        position: relative;
+        overflow-x: hidden;
+    }
+
+    /* ===== خلفية أغمق ===== */
+    .bg-aurora {
+        position: fixed;
+        inset: 0;
+        z-index: -2;
+        overflow: hidden;
+        background:
+            radial-gradient(circle at 15% 5%, #060a12 0%, transparent 45%),
+            radial-gradient(circle at 85% 95%, #0a0714 0%, transparent 45%),
+            radial-gradient(circle at 50% 45%, #020409 0%, transparent 72%),
+            linear-gradient(165deg, var(--bg-1), var(--bg-2));
+    }
+    .bg-aurora::before,
+    .bg-aurora::after {
+        content: '';
+        position: absolute;
+        width: 60vmax;
+        height: 60vmax;
+        border-radius: 50%;
+        filter: blur(160px);
+        opacity: 0.10;
+        animation: floatBlob 24s ease-in-out infinite alternate;
+    }
+    .bg-aurora::before {
+        background: radial-gradient(circle, #142f52, transparent 60%);
+        top: -22vmax; right: -16vmax;
+    }
+    .bg-aurora::after {
+        background: radial-gradient(circle, #2a1a4a, transparent 60%);
+        bottom: -26vmax; left: -16vmax;
+        animation-delay: -8s;
+        opacity: 0.09;
+    }
+    @keyframes floatBlob {
+        0%   { transform: translate(0, 0) scale(1); }
+        50%  { transform: translate(-4vmax, 3vmax) scale(1.06); }
+        100% { transform: translate(3vmax, -2vmax) scale(0.96); }
+    }
+
+    /* ===== الهيدر الزجاجي ===== */
     .app-header {
         position: sticky;
         top: 0;
         z-index: 50;
-        background: #0f121f;
-        padding: 12px 16px;
+        background: rgba(2, 4, 8, 0.75);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        padding: 11px 16px;
         display: flex;
-        justify-content: space-between;
         align-items: center;
         gap: 10px;
-        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
-        border-bottom: 1px solid rgba(212, 163, 115, 0.15);
+        border-bottom: 1px solid var(--glass-border);
+        box-shadow: 0 2px 16px rgba(0, 0, 0, 0.65);
     }
-    .app-header::before {
+    .app-header::after {
         content: '';
         position: absolute;
-        top: 0; left: 0;
-        width: 100%; height: 3px;
-        background: linear-gradient(90deg, #2ecc71, #8b5cf6, #fbbf24);
+        bottom: -1px; right: 0;
+        width: 100%; height: 1px;
+        background: linear-gradient(90deg, transparent, rgba(125,211,252,0.4), rgba(245,215,142,0.35), rgba(196,181,253,0.4), transparent);
     }
     .app-header .brand { display: flex; align-items: center; gap: 10px; }
-    .app-header .brand svg { width: 30px; height: auto; }
+    .app-header .brand .logo-wrap {
+        width: 38px; height: 38px;
+        border-radius: 11px;
+        display: flex; align-items: center; justify-content: center;
+        background: linear-gradient(145deg, rgba(125,211,252,0.22), rgba(196,181,253,0.12));
+        border: 1px solid rgba(125,211,252,0.38);
+        box-shadow: 0 0 0 1px rgba(196,181,253,0.15), inset 0 1px 0 rgba(255,255,255,0.14);
+    }
+    .app-header .brand svg { width: 22px; height: auto; }
+    .app-header .brand svg path { fill: url(#logoGrad); }
     .app-header .brand .brand-text {
-        font-size: 15px;
-        font-weight: 800;
-        color: #fbbf24;
+        font-size: 17px;
+        font-weight: 600;
+        background: linear-gradient(90deg, #7dd3fc, #c4b5fd);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        letter-spacing: -0.2px;
     }
 
     .app-content {
-        max-width: 900px;
+        max-width: 920px;
         margin: 0 auto;
-        padding: 16px;
-        padding-bottom: 30px;
+        padding: 14px 12px 34px;
     }
 
-    /* بطاقة ترحيب */
+    /* ===== بطاقة الترحيب — عنوان فقط ===== */
     .welcome-card {
-        background: linear-gradient(135deg, #1e3a2f, #1a1f2e);
-        border-radius: 10px;
-        padding: 20px;
-        margin-bottom: 18px;
-        border: 1px solid rgba(74, 222, 128, 0.2);
-    }
-    .welcome-card .greet-hello {
-        font-size: 14px;
-        color: #94a3b8;
-        font-weight: 600;
-        margin-bottom: 4px;
-    }
-    .welcome-card .greet-name {
-        font-size: 20px;
-        font-weight: 800;
-        color: #e2e8f0;
-        word-break: break-word;
-    }
-    .welcome-card .greet-sub {
-        font-size: 13px;
-        color: #94a3b8;
-        font-weight: 600;
-        margin-top: 6px;
-    }
-
-    /* ===== شبكة البطاقات ===== */
-    .cards-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
-        gap: 12px;
-    }
-
-    .app-card {
         position: relative;
-        background: linear-gradient(145deg, #1a1f2e, #0f121f);
-        border-radius: 10px;
-        border: 1px solid rgba(255, 255, 255, 0.06);
-        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
-        padding: 20px 14px 16px;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
+        background: linear-gradient(145deg, rgba(255,255,255,0.07), rgba(255,255,255,0.02));
+        backdrop-filter: blur(22px);
+        -webkit-backdrop-filter: blur(22px);
+        border: 1px solid var(--glass-border);
+        border-radius: 18px;
+        padding: 22px 18px;
+        margin-bottom: 14px;
         text-align: center;
-        gap: 10px;
-        cursor: pointer;
-        text-decoration: none;
-        color: inherit;
-        transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
         overflow: hidden;
+        box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255,255,255,0.09);
     }
-    .app-card::before {
+    .welcome-card::before {
         content: '';
         position: absolute;
-        top: 0; right: 0;
-        width: 100%; height: 3px;
-        background: linear-gradient(90deg, #2ecc71, #8b5cf6, #fbbf24);
-        opacity: 0;
-        transition: opacity 0.18s ease;
+        inset: 0;
+        background:
+            radial-gradient(circle at 50% 0%, rgba(125,211,252,0.14), transparent 62%),
+            radial-gradient(circle at 90% 100%, rgba(245,215,142,0.08), transparent 58%);
+        pointer-events: none;
     }
-    .app-card:hover {
-        transform: translateY(-3px);
-        border-color: rgba(251, 191, 36, 0.45);
-        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    .welcome-card::after {
+        content: '';
+        position: absolute;
+        top: 0; right: 50%;
+        transform: translateX(50%);
+        width: 62%; height: 2px;
+        background: linear-gradient(90deg, transparent, #38bdf8, #f5d78e, #a78bfa, transparent);
+        border-radius: 2px;
     }
-    .app-card:hover::before { opacity: 1; }
+    .welcome-card .greet-title {
+        position: relative;
+        font-size: 36px;
+        font-weight: 600;
+        letter-spacing: -0.5px;
+        background: linear-gradient(90deg, #7dd3fc, #f5d78e 55%, #c4b5fd);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
 
-    .app-card .card-icon {
-        width: 54px;
-        height: 54px;
-        border-radius: 12px;
+    /* ===== بطاقة عرض السعر ===== */
+    .quote-card {
+        position: relative;
+        background: linear-gradient(150deg, rgba(255,255,255,0.06), rgba(255,255,255,0.016));
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid var(--glass-border);
+        border-radius: 18px;
+        padding: 22px 20px;
+        box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255,255,255,0.07);
+        overflow: hidden;
+    }
+    .quote-card::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(circle at 100% 0%, rgba(125,211,252,0.06), transparent 55%);
+        pointer-events: none;
+    }
+
+    /* ترويسة العرض */
+    .quote-head {
+        position: relative;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+        padding-bottom: 14px;
+        margin-bottom: 16px;
+        border-bottom: 1px solid rgba(255,255,255,0.09);
+    }
+    .quote-head .head-item {
         display: flex;
         align-items: center;
-        justify-content: center;
-        font-size: 24px;
-        background: rgba(251, 191, 36, 0.1);
-        color: #fbbf24;
-        border: 1px solid rgba(251, 191, 36, 0.25);
-        flex-shrink: 0;
+        gap: 8px;
+        font-size: 16px;
+        font-weight: 500;
+        color: var(--text-dim);
     }
-    .app-card .card-icon img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        border-radius: 10px;
+    .quote-head .head-item i {
+        color: var(--gold);
+        font-size: 16px;
     }
-    .app-card .card-title {
-        font-size: 13.5px;
-        font-weight: 800;
-        color: #e2e8f0;
-        line-height: 1.45;
-        word-break: break-word;
-    }
-    .app-card .card-desc {
-        font-size: 11px;
+    .quote-head .head-item b {
+        color: var(--text);
         font-weight: 600;
-        color: #64748b;
-        line-height: 1.5;
     }
 
-    .empty-msg {
-        text-align: center;
-        padding: 30px;
-        color: #64748b;
-        font-weight: 700;
-        font-size: 13px;
-        background: #0f121f;
-        border-radius: 8px;
-        grid-column: 1 / -1;
+    /* نص التقديم */
+    .quote-intro {
+        position: relative;
+        font-size: 16.5px;
+        font-weight: 400;
+        color: var(--text-dim);
+        line-height: 1.9;
+        margin-bottom: 18px;
+    }
+    .quote-intro .salutation {
+        color: var(--text);
+        font-weight: 600;
+        font-size: 17.5px;
+        margin-bottom: 6px;
+        display: block;
+    }
+    .quote-intro .project-line {
+        color: var(--gold);
+        font-weight: 500;
+    }
+
+    /* الجدول */
+    .quote-table {
+        position: relative;
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+        border-radius: 14px;
+        overflow: hidden;
+        border: 1px solid rgba(255,255,255,0.10);
+        box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+    }
+    .quote-table tr {
+        transition: background 0.2s ease;
+    }
+    .quote-table tr:hover {
+        background: rgba(125,211,252,0.045);
+    }
+    .quote-table th {
+        width: 32%;
+        text-align: right;
+        vertical-align: top;
+        padding: 12px 14px;
+        font-size: 16px;
+        font-weight: 600;
+        color: var(--accent-1);
+        background: linear-gradient(145deg, rgba(125,211,252,0.10), rgba(196,181,253,0.04));
+        border-bottom: 1px solid rgba(255,255,255,0.07);
+        border-left: 1px solid rgba(255,255,255,0.06);
+    }
+    .quote-table td {
+        padding: 12px 14px;
+        font-size: 16.5px;
+        font-weight: 400;
+        color: var(--text);
+        vertical-align: top;
+        line-height: 1.8;
+        border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .quote-table tr:last-child th,
+    .quote-table tr:last-child td {
+        border-bottom: none;
+    }
+    .quote-table td ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+    .quote-table td ul li {
+        position: relative;
+        padding-right: 16px;
+        margin-bottom: 4px;
+    }
+    .quote-table td ul li:last-child { margin-bottom: 0; }
+    .quote-table td ul li::before {
+        content: '';
+        position: absolute;
+        right: 0;
+        top: 11px;
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--gold);
+        opacity: 0.85;
+    }
+    .quote-table .price-cell {
+        color: var(--gold);
+        font-weight: 600;
+        font-size: 17.5px;
+    }
+
+    /* التوقيع */
+    .quote-sign {
+        position: relative;
+        margin-top: 20px;
+        padding-top: 16px;
+        border-top: 1px solid rgba(255,255,255,0.09);
+        text-align: left;
+    }
+    .quote-sign .company {
+        font-size: 17.5px;
+        font-weight: 600;
+        background: linear-gradient(90deg, #7dd3fc, #f5d78e);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+    .quote-sign .manager {
+        font-size: 16px;
+        font-weight: 400;
+        color: var(--text-dim);
+        margin-top: 3px;
+    }
+    .quote-sign .manager b {
+        color: var(--text);
+        font-weight: 600;
     }
 
     .foot-note {
         text-align: center;
-        font-size: 11px;
-        color: #64748b;
-        padding: 16px;
-        font-weight: 600;
+        font-size: 12px;
+        color: var(--text-faint);
+        padding: 20px 14px 4px;
+        font-weight: 400;
     }
 
     @media (max-width: 640px) {
-        .app-content { padding: 12px; }
-        .welcome-card { padding: 16px; }
-        .welcome-card .greet-name { font-size: 17px; }
-        .cards-grid {
-            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-            gap: 10px;
-        }
-        .app-card { padding: 16px 10px 14px; }
-        .app-card .card-icon { width: 46px; height: 46px; font-size: 20px; }
-        .app-card .card-title { font-size: 12.5px; }
+        .app-content { padding: 10px 9px 26px; }
+        .welcome-card { padding: 18px 12px; border-radius: 16px; margin-bottom: 12px; }
+        .welcome-card .greet-title { font-size: 26px; }
+        .quote-card { padding: 16px 12px; border-radius: 16px; }
+        .quote-head .head-item { font-size: 14.5px; }
+        .quote-intro { font-size: 15px; }
+        .quote-intro .salutation { font-size: 16px; }
+        .quote-table th { width: 38%; padding: 10px 9px; font-size: 14.5px; }
+        .quote-table td { padding: 10px 9px; font-size: 15px; }
+        .quote-table .price-cell { font-size: 16px; }
+        .quote-sign { text-align: center; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .bg-aurora::before, .bg-aurora::after { animation: none; }
     }
 </style>
 </head>
 <body>
 
+<div class="bg-aurora"></div>
+
 <!-- ===== الهيدر ===== -->
 <div class="app-header">
     <div class="brand">
-        <svg viewBox="60 60 250 300" xmlns="http://www.w3.org/2000/svg">
-            <path d="M70 260 L118 230 L118 340 L70 340 Z" fill="#fbbf24" />
-            <path d="M132 90 L170 66 L208 90 L208 130 L182 114 L182 340 L154 340 L154 204 L132 218 Z" fill="#fbbf24" />
-            <path d="M214 160 L262 190 L262 246 L236 228 L236 340 L214 340 Z" fill="#fbbf24" />
-            <path d="M274 248 L292 266 L292 340 L274 340 Z" fill="#fbbf24" />
-        </svg>
-        <div class="brand-text">تطبيقات وصفحات الشركة</div>
+        <div class="logo-wrap">
+            <svg viewBox="60 60 250 300" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="logoGrad" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#7dd3fc" />
+                        <stop offset="100%" stop-color="#c4b5fd" />
+                    </linearGradient>
+                </defs>
+                <path d="M70 260 L118 230 L118 340 L70 340 Z" />
+                <path d="M132 90 L170 66 L208 90 L208 130 L182 114 L182 340 L154 340 L154 204 L132 218 Z" />
+                <path d="M214 160 L262 190 L262 246 L236 228 L236 340 L214 340 Z" />
+                <path d="M274 248 L292 266 L292 340 L274 340 Z" />
+            </svg>
+        </div>
+        <div class="brand-text">شركة سكني للمقاولات</div>
     </div>
 </div>
 
 <!-- ===== المحتوى ===== -->
 <div class="app-content">
-    <!-- بطاقة الترحيب -->
+
+    <!-- بطاقة الترحيب — عنوان فقط -->
     <div class="welcome-card">
-        <div class="greet-hello">🏢 شركة سكني للمقاولات</div>
-        <div class="greet-name">بوابة التطبيقات الموحدة</div>
-        <div class="greet-sub">اختر التطبيق أو الصفحة التي تريد الدخول إليها</div>
+        <div class="greet-title">عرض سعر مشروع فندق الهيبة السامية</div>
     </div>
 
-    <!-- شبكة البطاقات -->
-    <div class="cards-grid" id="cardsGrid"></div>
+    <!-- بطاقة عرض السعر -->
+    <div class="quote-card" id="quoteCard"></div>
 
-    <div class="foot-note">© شركة سكني للمقاولات — بوابة التطبيقات الموحدة</div>
+    <div class="foot-note">© شركة سكني للمقاولات — عرض سعر مشروع فندق الهيبة السامية</div>
 </div>
 
 <script>
 /* ================================================================
-   قائمة التطبيقات والصفحات
-   ----------------------------------------------------------------
-   لكل عنصر:
-     - title : اسم الصفحة (إلزامي)
-     - desc  : وصف مختصر (اختياري)
-     - icon  : أيقونة Font Awesome (اختياري) - مثال: 'fa-building'
-     - image : رابط صورة (اختياري) — إن وُجدت تغلب على الأيقونة
-     - url   : رابط الصفحة المراد فتحها عند النقر (إلزامي)
+   بيانات عرض السعر
    ================================================================ */
-const APPS = [
-    {
-        title: 'الصيانة الوقائية للعمائر',
-        desc: 'متابعة زيارات الصيانة والملاحظات',
-        icon: 'fa-screwdriver-wrench',
-        url: 'maintenance.html'
-    },
-    {
-        title: 'حصر المستودعات',
-        desc: 'إدارة وحصر المخزون',
-        icon: 'fa-warehouse',
-        url: 'inventory.html'
-    },
-    {
-        title: 'طلبات الصيانة',
-        desc: 'استقبال ومتابعة الطلبات',
-        icon: 'fa-clipboard-list',
-        url: 'requests.html'
-    },
-    {
-        title: 'تقارير المشاريع',
-        desc: 'متابعة سير المشاريع',
-        icon: 'fa-chart-line',
-        url: 'projects.html'
-    },
-    {
-        title: 'الموارد البشرية',
-        desc: 'بيانات الموظفين',
-        icon: 'fa-users',
-        url: 'hr.html'
-    },
-    {
-        title: 'الحسابات والمصروفات',
-        desc: 'المالية والمصروفات',
-        icon: 'fa-coins',
-        url: 'finance.html'
-    }
-];
-
-/* ================================================================
-   رسم البطاقات
-   ================================================================ */
-function renderCards() {
-    const grid = document.getElementById('cardsGrid');
-
-    if (!APPS.length) {
-        grid.innerHTML = `<div class="empty-msg">📭 لا توجد تطبيقات مضافة حتى الآن</div>`;
-        return;
-    }
-
-    grid.innerHTML = APPS.map(app => {
-        const iconHtml = app.image
-            ? `<div class="card-icon"><img src="${escapeAttr(app.image)}" alt=""></div>`
-            : `<div class="card-icon"><i class="fas ${escapeAttr(app.icon || 'fa-grid-2')}"></i></div>`;
-
-        return `
-            <a class="app-card" href="${escapeAttr(app.url)}" target="_self">
-                ${iconHtml}
-                <div class="card-title">${escapeHtml(app.title)}</div>
-                ${app.desc ? `<div class="card-desc">${escapeHtml(app.desc)}</div>` : ''}
-            </a>
-        `;
-    }).join('');
-}
+const QUOTE = {
+    date: '13/09/2026م',
+    subject: 'عرض سعر',
+    client: 'مشروع فندق الهيبة السامية',
+    salutation: 'السادة/ مشروع فندق الهيبة السامية — المحترمين',
+    greeting: 'السلام عليكم ورحمة الله وبركاته،،،',
+    intro: 'بالإشارة إلى مشروع إنشاء مبنى فندق الهيبة السامية بالمدينة المنورة، وذلك طبقاً للمخططات المعمارية والإنشائية، بعد دراستنا للمخططات فإننا نعرض عليكم سعر الإنشاء الآتي:',
+    rows: [
+        {
+            label: 'اسم المشروع',
+            value: 'إنشاء مبنى فندق الهيبة السامية بالمدينة المنورة.'
+        },
+        {
+            label: 'نطاق الأعمال',
+            value: 'الإنشاء عظم مع المباني والعزل المائي للخزانات الأرضية والحوائط الخرسانية للبدروم واللبشة الخرسانية.'
+        },
+        {
+            label: 'سعر المتر المسطح',
+            value: '550 ريال سعودي (خمسمائة وخمسون ريال سعودي).',
+            highlight: true
+        },
+        {
+            label: 'طريقة حساب السعر',
+            value: 'يحتسب سعر المتر المسطح مع احتساب الخزان بمتر ونصف، واحتساب الحوائط الخرسانية بالمتر المسطح.'
+        },
+        {
+            label: 'الأعمال المشمولة',
+            value: 'تشمل كافة الأعمال المصنعيات والمواد والتشوينات من حديد وبلوك.'
+        },
+        {
+            label: 'الأعمال غير المشمولة',
+            value: 'الأعمال الكهربائية والميكانيكية غير مشمولة.'
+        },
+        {
+            label: 'مواصفات مواد البناء',
+            list: [
+                'الحديد: يكون نوع وطني.',
+                'البلوك الخارجي: بلوك إسمنتي معزول.',
+                'البلوك الداخلي: بلوك مفرغ إسمنتي.'
+            ]
+        },
+        {
+            label: 'المرجعية للمقاسات',
+            value: 'حسب المقاسات الموضحة في المخططات المعمارية.'
+        },
+        {
+            label: 'الملاحظات الإضافية',
+            value: 'نعتبر كافة البيانات والنماذج المطلوب تقديمها منا بالإضافة إلى المعلومات الأخرى التي نقدمها جزءاً لا يتجزأ من عرضنا.'
+        }
+    ],
+    company: 'شركة سكني للمقاولات',
+    managerTitle: 'المدير العام',
+    managerName: 'سعود بن حسين الربيعان'
+};
 
 /* ================================================================
    أدوات مساعدة
@@ -307,14 +474,66 @@ function escapeHtml(str) {
         m === '&' ? '&amp;' : m === '<' ? '&lt;' : m === '>' ? '&gt;' : '&quot;'
     );
 }
-function escapeAttr(str) {
-    return escapeHtml(str);
+
+/* ================================================================
+   رسم عرض السعر
+   ================================================================ */
+function renderQuote() {
+    const card = document.getElementById('quoteCard');
+
+    const rowsHtml = QUOTE.rows.map(row => {
+        let cellHtml = '';
+        if (row.list) {
+            cellHtml = `<ul>${row.list.map(item => `<li>${escapeHtml(item)}</li>`).join('')}</ul>`;
+        } else {
+            const cls = row.highlight ? 'price-cell' : '';
+            cellHtml = `<span class="${cls}">${escapeHtml(row.value)}</span>`;
+        }
+        return `
+            <tr>
+                <th>${escapeHtml(row.label)}</th>
+                <td>${cellHtml}</td>
+            </tr>
+        `;
+    }).join('');
+
+    card.innerHTML = `
+        <div class="quote-head">
+            <div class="head-item">
+                <i class="fas fa-calendar-day"></i>
+                التاريخ: <b>${escapeHtml(QUOTE.date)}</b>
+            </div>
+            <div class="head-item">
+                <i class="fas fa-file-invoice"></i>
+                الموضوع: <b>${escapeHtml(QUOTE.subject)}</b>
+            </div>
+        </div>
+
+        <div class="quote-intro">
+            <span class="salutation">${escapeHtml(QUOTE.salutation)}</span>
+            <div>${escapeHtml(QUOTE.greeting)}</div>
+            <div style="margin-top:6px;">
+                <span class="project-line">${escapeHtml(QUOTE.intro)}</span>
+            </div>
+        </div>
+
+        <table class="quote-table">
+            <tbody>
+                ${rowsHtml}
+            </tbody>
+        </table>
+
+        <div class="quote-sign">
+            <div class="company">${escapeHtml(QUOTE.company)}</div>
+            <div class="manager">${escapeHtml(QUOTE.managerTitle)}/ <b>${escapeHtml(QUOTE.managerName)}</b></div>
+        </div>
+    `;
 }
 
 /* ================================================================
    الإقلاع
    ================================================================ */
-window.addEventListener('DOMContentLoaded', renderCards);
+window.addEventListener('DOMContentLoaded', renderQuote);
 </script>
 </body>
 </html>
